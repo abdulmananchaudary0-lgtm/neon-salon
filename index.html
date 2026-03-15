@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Salon — Ladies & Gents · Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500&family=Didact+Gothic&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white:  #ffffff;
+  --off:    #f4f2ee;
+  --off2:   #eae7e0;
+  --black:  #0a0a0a;
+  --black2: #111;
+  --black3: #1a1a1a;
+  --grey:   #888;
+  --grey2:  #555;
+  --grey3:  #333;
+  --border: rgba(10,10,10,0.1);
+  --borderD:rgba(10,10,10,0.06);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Raleway',sans-serif;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ===== CURSOR ===== */
+#cur{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--white);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s,width .2s,height .2s,background .2s}
+#cur-r{position:fixed;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.3);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .1s ease,top .1s ease,width .25s,height .25s}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;background:var(--black);z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s ease,visibility 1s}
+#loader.gone{opacity:0;visibility:hidden;pointer-events:none}
+.ld-logo{display:flex;flex-direction:column;align-items:center;gap:0}
+.ld-ns{display:flex;align-items:center;gap:0;line-height:1}
+.ld-n{font-family:'Bodoni Moda',serif;font-size:4.5rem;font-weight:700;color:var(--white);letter-spacing:-.02em;opacity:0;animation:ldIn .8s ease .2s forwards}
+.ld-sep{width:1px;height:60px;background:var(--black);margin:0 14px;opacity:0;animation:ldIn .5s ease .6s forwards}
+.ld-s{font-family:'Bodoni Moda',serif;font-size:4.5rem;font-weight:700;color:var(--white);letter-spacing:-.02em;opacity:0;animation:ldIn .8s ease .4s forwards}
+.ld-name{font-family:'Raleway',sans-serif;font-size:.52rem;letter-spacing:.55em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:10px;opacity:0;animation:ldIn .5s ease .9s forwards}
+.ld-tag{font-family:'Raleway',sans-serif;font-size:.44rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:4px;opacity:0;animation:ldIn .5s ease 1.1s forwards}
+.ld-line{width:40px;height:1px;background:rgba(255,255,255,.2);margin-top:22px;transform:scaleX(0);transform-origin:left;animation:ldLine 1s ease 1.2s forwards;opacity:.3}
+@keyframes ldIn{to{opacity:1}}
+@keyframes ldLine{to{transform:scaleX(1)}}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;align-items:center;justify-content:space-between;padding:30px 72px;transition:all .5s;border-bottom:1px solid transparent;background:transparent}.nav-dark .nL,.nav-dark .nR,.nav-dark .n-label span:first-child{color:var(--white)!important}.nav-dark .nSep{background:rgba(255,255,255,.4)!important}.nav-dark .n-label span:last-child{color:rgba(255,255,255,.3)!important}.nav-dark .nl a{color:rgba(255,255,255,.45)!important}.nav-dark .nl a:hover{color:var(--white)!important}.nav-dark .nl a::after{background:var(--white)!important}.nav-dark .nbk{border-color:rgba(255,255,255,.4)!important;color:rgba(255,255,255,.7)!important}.nav-dark .nbk:hover{background:var(--white)!important;color:var(--black)!important}.nav-dark .hbg span{background:var(--white)!important}
+nav.sc{background:rgba(246,244,240,.97);backdrop-filter:blur(20px);padding:20px 72px;border-bottom-color:var(--border)}
+.nb{text-decoration:none;display:flex;align-items:center;gap:12px}
+.n-mono{display:flex;align-items:center;gap:0}
+.n-mono .nL{font-family:'Bodoni Moda',serif;font-size:1.4rem;font-weight:700;color:var(--white);line-height:1;letter-spacing:-.02em}
+.n-mono .nSep{width:1px;height:18px;background:var(--white);margin:0 6px;opacity:.3}
+.n-mono .nR{font-family:'Bodoni Moda',serif;font-size:1.4rem;font-weight:700;color:var(--white);line-height:1;letter-spacing:-.02em}
+.n-label{display:flex;flex-direction:column;line-height:1.2}
+.n-label span:first-child{font-family:'Raleway',sans-serif;font-size:.52rem;letter-spacing:.4em;text-transform:uppercase;color:var(--white);font-weight:500}
+.n-label span:last-child{font-family:'Raleway',sans-serif;font-size:.42rem;letter-spacing:.35em;text-transform:uppercase;color:var(--grey)}
+.nl{display:flex;align-items:center;gap:40px;list-style:none}
+.nl a{font-family:'Raleway',sans-serif;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;transition:color .25s;font-weight:400;position:relative}
+.nl a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--white);transition:width .3s}
+.nl a:hover{color:var(--white)}.nl a:hover::after{width:100%}
+.nbk{padding:9px 24px;border:1px solid rgba(255,255,255,.35);color:var(--white)!important;font-size:.56rem!important;letter-spacing:.28em!important;background:transparent;transition:all .3s;font-weight:500!important}
+.nbk:hover{background:var(--white);color:var(--black)!important}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:801}
+.hbg span{display:block;width:24px;height:1px;background:var(--white);transition:all .3s}
+.hbg.op span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hbg.op span:nth-child(2){opacity:0}
+.hbg.op span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+.mob{display:none;position:fixed;inset:0;background:var(--black);z-index:799;flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.mob.op{display:flex}
+.mob a{font-family:'Bodoni Moda',serif;font-size:2.5rem;color:var(--white);text-decoration:none;letter-spacing:.04em;transition:color .25s}
+.mob a:hover{color:var(--grey)}
+
+/* ===== HERO ===== */
+#hero{min-height:100vh;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;padding:0 40px}
+/* Subtle texture lines */
+#hero::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(255,255,255,.015) 79px,rgba(255,255,255,.015) 80px);pointer-events:none}
+.h-left{display:flex;flex-direction:column;align-items:center;z-index:2;max-width:800px}
+.h-tag{font-family:'Raleway',sans-serif;font-size:.52rem;letter-spacing:.6em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:40px;display:flex;align-items:center;gap:16px;opacity:0;animation:hUp .7s ease 1.4s forwards}
+.h-tag::before,.h-tag::after{content:'';width:24px;height:1px;background:rgba(255,255,255,.2)}
+.hh1{font-family:'Bodoni Moda',serif;font-size:clamp(4rem,8vw,8.5rem);font-weight:400;color:var(--white);line-height:.95;letter-spacing:-.02em;margin-bottom:0;opacity:0;animation:hUp .9s ease 1.5s forwards}
+.hh1 em{font-style:italic;display:block;color:rgba(255,255,255,.38);font-size:.75em}
+.h-rule{display:flex;align-items:center;gap:16px;margin:36px auto;opacity:0;animation:hFi .7s ease 1.8s forwards}
+.h-rule::before,.h-rule::after{content:'';width:48px;height:1px;background:rgba(255,255,255,.15)}
+.h-rule-dot{width:4px;height:4px;background:rgba(255,255,255,.3);transform:rotate(45deg)}
+.h-sub{font-size:.85rem;font-weight:300;color:rgba(255,255,255,.38);line-height:1.85;max-width:380px;margin-bottom:48px;letter-spacing:.04em;opacity:0;animation:hUp .7s ease 1.9s forwards}
+.h-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;animation:hUp .7s ease 2.1s forwards}
+.btn-w{padding:13px 32px;background:var(--white);color:var(--black);font-family:'Raleway',sans-serif;font-size:.6rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .3s;display:inline-block;position:relative;z-index:2}
+.btn-w:hover{background:var(--off);transform:translateY(-2px)}
+.btn-o{padding:13px 32px;background:transparent;color:rgba(255,255,255,.7);font-family:'Raleway',sans-serif;font-size:.6rem;font-weight:400;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:all .3s;display:inline-block;position:relative;z-index:2}
+.btn-o:hover{border-color:rgba(255,255,255,.5);color:var(--white);transform:translateY(-2px)}
+
+.h-right{display:none}
+
+
+
+
+
+
+
+
+
+
+.h-strip{position:absolute;bottom:0;left:0;right:0;display:flex;border-top:1px solid rgba(255,255,255,.07);z-index:3;background:rgba(10,10,10,.6);backdrop-filter:blur(12px)}
+.h-strip-item{flex:1;padding:18px 28px;border-right:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:10px}
+.h-strip-item:last-child{border-right:none}
+.h-strip-num{font-family:'Bodoni Moda',serif;font-size:1.3rem;color:var(--white);font-weight:400}
+.h-strip-label{font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3);line-height:1.5}
+
+@keyframes hUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hFi{to{opacity:1}}
+
+/* ===== SERVICES ===== */
+#services{background:var(--black);padding:120px 72px}
+.sec-label{font-family:'Raleway',sans-serif;font-size:.52rem;letter-spacing:.55em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.sec-label::before{content:'';width:16px;height:1px;background:rgba(255,255,255,.3)}
+.sec-title{font-family:'Bodoni Moda',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:400;line-height:1;letter-spacing:-.01em;color:var(--white);margin-bottom:72px}
+.sec-title em{font-style:italic;color:rgba(255,255,255,.35)}
+
+/* Split into ladies / gents */
+.srv-split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid rgba(255,255,255,.08);max-width:1060px;margin:0 auto}
+.srv-col{padding:52px 48px;background:var(--black2)}
+.srv-col:first-child{border-right:1px solid rgba(255,255,255,.08)}
+.srv-col-title{font-family:'Bodoni Moda',serif;font-size:1.5rem;font-weight:400;letter-spacing:.04em;color:var(--white);margin-bottom:8px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:14px}
+.srv-col-title span{font-family:'Raleway',sans-serif;font-size:.48rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.25);font-weight:400;align-self:flex-end;margin-bottom:4px}
+.srv-list{list-style:none;margin-top:24px}
+.srv-item{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05);transition:all .2s;cursor:default}
+.srv-item:last-child{border-bottom:none}
+.srv-item:hover .srv-name{color:var(--white);transform:translateX(4px)}
+.srv-name{font-family:'Raleway',sans-serif;font-size:.88rem;font-weight:400;color:rgba(255,255,255,.5);transition:all .25s;letter-spacing:.04em}
+.srv-price{font-family:'Raleway',sans-serif;font-size:.78rem;font-weight:300;color:rgba(255,255,255,.25);white-space:nowrap;margin-left:20px}
+
+/* ===== MARQUEE STRIP ===== */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;background:var(--black)}
+.marquee{display:flex;gap:0;white-space:nowrap;animation:mq 22s linear infinite}
+.marquee-wrap:hover .marquee{animation-play-state:paused}
+.mq-item{font-family:'Bodoni Moda',serif;font-size:1.1rem;font-weight:400;color:rgba(255,255,255,.15);letter-spacing:.08em;padding:0 40px;text-transform:uppercase;font-style:italic}
+.mq-dot{color:rgba(255,255,255,.1);padding:0 8px;font-style:normal}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== ABOUT ===== */
+#about{padding:140px 72px;background:var(--black2);display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;max-width:100%}
+.ab-left{}
+.ab-big-num{font-family:'Bodoni Moda',serif;font-size:8rem;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);line-height:1;margin-bottom:-20px;letter-spacing:-.04em;user-select:none}
+.ab-right{}
+.ab-quote{font-family:'Bodoni Moda',serif;font-size:clamp(1.4rem,2.5vw,2.2rem);font-weight:400;font-style:italic;color:var(--white);line-height:1.45;letter-spacing:-.01em;margin-bottom:28px}
+.ab-body{font-size:.87rem;font-weight:300;color:rgba(255,255,255,.4);line-height:1.9;margin-bottom:36px;letter-spacing:.02em}
+.ab-tags{display:flex;gap:10px;flex-wrap:wrap}
+.ab-tag{padding:7px 18px;border:1px solid rgba(255,255,255,.1);font-family:'Raleway',sans-serif;font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:400}
+
+/* ===== TEAM ===== */
+#team{padding:120px 72px;background:var(--black)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);margin-top:72px;max-width:1060px;margin-left:auto;margin-right:auto}
+.tc{background:var(--black2);padding:40px 28px;position:relative;overflow:hidden;transition:background .3s}
+.tc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--white);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.tc:hover{background:var(--black3)}
+.tc:hover::after{transform:scaleX(1)}
+.tc-init{font-family:'Bodoni Moda',serif;font-size:3.5rem;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);line-height:1;margin-bottom:20px;letter-spacing:-.02em}
+.tc-name{font-family:'Raleway',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--white);margin-bottom:4px}
+.tc-role{font-family:'Raleway',sans-serif;font-size:.56rem;letter-spacing:.25em;text-transform:uppercase;color:var(--grey);margin-bottom:16px}
+.tc-text{font-size:.8rem;font-weight:300;color:rgba(255,255,255,.35);line-height:1.78}
+
+/* ===== REVIEWS ===== */
+#reviews{padding:120px 72px;background:var(--black)}
+
+
+
+
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);max-width:1060px;margin:0 auto}
+.rc{background:#0f0f0f;padding:40px 32px;position:relative;transition:background .3s}
+.rc:hover{background:#161616}
+.rc-q{font-family:'Bodoni Moda',serif;font-size:3rem;font-style:italic;color:rgba(255,255,255,.07);line-height:1;margin-bottom:16px;display:block}
+.rc-text{font-size:.86rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.85;margin-bottom:24px;letter-spacing:.02em}
+.rc-stars{font-size:.7rem;color:var(--white);letter-spacing:.12em;margin-bottom:14px;display:block;opacity:.7}
+.rc-name{font-family:'Raleway',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--white)}
+.rc-meta{font-size:.62rem;color:rgba(255,255,255,.25);margin-top:3px;letter-spacing:.08em}
+.rev-carousel-wrap{max-width:1060px;margin:0 auto;overflow:hidden}
+.rev-track{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.rev-slide{min-width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.rev-dots{display:flex;justify-content:center;gap:8px;margin-top:40px}
+.rdot{width:16px;height:1px;background:rgba(255,255,255,.2);cursor:pointer;transition:all .3s}
+.rdot.on{width:32px;background:var(--white)}
+
+/* ===== BOOKING ===== */
+#booking{padding:140px 72px;background:var(--black2);display:grid;grid-template-columns:1fr 1fr;gap:100px;max-width:100%}
+.bk-left{}
+.bk-right{padding-top:8px}
+.bk-form{margin-top:48px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-family:'Raleway',sans-serif;font-size:.52rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:7px;font-weight:400}
+.fg input,.fg select,.fg textarea{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.12);color:var(--white);font-family:'Raleway',sans-serif;font-size:.9rem;font-weight:300;padding:10px 0;outline:none;transition:border-color .25s;-webkit-appearance:none;letter-spacing:.02em}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-bottom-color:var(--white)}
+.fg textarea{resize:none;min-height:80px;border:1px solid rgba(255,255,255,.12);padding:12px;margin-top:4px;background:transparent;color:var(--white)}
+.fg textarea:focus{border-color:var(--white)}
+.fg select option{background:var(--black2)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bk-info-block{margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.07)}
+.bk-info-block:last-child{border-bottom:none}
+.bk-info-label{font-family:'Raleway',sans-serif;font-size:.5rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:12px;font-weight:500}
+.bk-info-val{font-family:'Raleway',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.8;letter-spacing:.02em}
+.bk-info-val a{color:var(--white);text-decoration:none;transition:opacity .2s}
+.bk-info-val a:hover{opacity:.5}
+
+/* ===== FOOTER ===== */
+footer{background:var(--black);padding:72px 72px 36px;position:relative}
+.f-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:60px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.07)}
+.f-mono{display:flex;align-items:center;gap:0;margin-bottom:16px}
+.f-mono .fN{font-family:'Bodoni Moda',serif;font-size:2rem;font-weight:700;color:var(--white);letter-spacing:-.02em}
+.f-mono .fSep{width:1px;height:26px;background:rgba(255,255,255,.2);margin:0 10px}
+.f-mono .fS{font-family:'Bodoni Moda',serif;font-size:2rem;font-weight:700;color:var(--white);letter-spacing:-.02em}
+.f-tagline{font-size:.5rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:16px}
+.f-desc{font-size:.82rem;font-weight:300;color:rgba(255,255,255,.3);line-height:1.85;max-width:260px;letter-spacing:.02em}
+.f-social{display:flex;gap:8px;margin-top:22px}
+.fsi{width:32px;height:32px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);text-decoration:none;transition:all .25s}
+.fsi:hover{border-color:rgba(255,255,255,.4);color:var(--white)}
+.fc h5{font-family:'Raleway',sans-serif;font-size:.5rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:20px;font-weight:500}
+.fc ul{list-style:none}
+.fc ul li{margin-bottom:10px}
+.fc ul li a{font-size:.82rem;font-weight:300;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;letter-spacing:.02em}
+.fc ul li a:hover{color:var(--white)}
+.f-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.f-bottom p,.f-bottom span{font-size:.6rem;color:rgba(255,255,255,.2);font-weight:300;letter-spacing:.06em}
+
+/* ===== TOAST ===== */
+#toast{position:fixed;bottom:30px;right:30px;background:var(--black2);border:1px solid rgba(255,255,255,.1);color:var(--white);padding:12px 22px;font-family:'Raleway',sans-serif;font-size:.7rem;letter-spacing:.14em;z-index:8000;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none}
+#toast.on{opacity:1;transform:translateY(0)}
+
+/* ===== SHARED ===== */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.rv.vs{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.55s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  nav{padding:20px 28px}nav.sc{padding:16px 28px}
+  .nl{display:none}.hbg{display:flex}
+  #hero{grid-template-columns:1fr}
+  .h-right{display:none}
+  .h-left{padding:130px 28px 100px}
+  #about{grid-template-columns:1fr;gap:48px;padding:80px 28px}
+  .ab-big-num{font-size:5rem}
+  #booking{grid-template-columns:1fr;gap:48px;padding:80px 28px}
+  #services{padding:80px 28px}
+  #team{padding:80px 28px}.team-grid{grid-template-columns:repeat(2,1fr)}
+  #reviews{padding:80px 28px}
+  .srv-split{grid-template-columns:1fr}
+  .srv-col:first-child{border-right:none;border-bottom:1px solid var(--border)}
+  .fr{grid-template-columns:1fr}
+  footer{padding:52px 28px 28px}
+  .f-top{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:520px){
+  .hh1{font-size:2.8rem}
+  .team-grid{grid-template-columns:1fr}
+  .rev-slide{grid-template-columns:1fr!important}
+  .f-top{grid-template-columns:1fr}
+  .h-strip{display:none}
+  .ab-big-num{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">
+    <div class="ld-ns">
+      <span class="ld-n">N</span>
+      <span class="ld-sep"></span>
+      <span class="ld-s">S</span>
+    </div>
+    <div class="ld-name">Neon Salon</div>
+    <div class="ld-tag">Ladies &amp; Gents · Lahore</div>
+    <div class="ld-line"></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nb">
+    <div class="n-mono">
+      <span class="nL">N</span>
+      <span class="nSep"></span>
+      <span class="nR">S</span>
+    </div>
+    <div class="n-label">
+      <span>Neon Salon</span>
+      <span>Ladies &amp; Gents</span>
+    </div>
+  </a>
+  <ul class="nl">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#booking">Contact</a></li>
+    <li><a href="#booking" class="nbk">Book Now</a></li>
+  </ul>
+  <div class="hbg" id="hbg"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob" id="mob">
+  <a href="#services" onclick="cm()">Services</a>
+  <a href="#team" onclick="cm()">Team</a>
+  <a href="#reviews" onclick="cm()">Reviews</a>
+  <a href="#booking" onclick="cm()">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="h-left">
+    <div class="h-tag">Ladies &amp; Gents · Lahore</div>
+    <h1 class="hh1">Neon<br>Salon<em>Where Style Meets Sparkle.</em></h1>
+    <div class="h-rule"><span class="h-rule-dot"></span></div>
+    <p class="h-sub">Precision cuts. Expert styling. A team that cares — for ladies and gents, every single visit.</p>
+    <div class="h-btns">
+      <a href="#booking" class="btn-w">Book Appointment</a>
+      <a href="#services" class="btn-o">Our Services</a>
+    </div>
+  </div>
+  <!-- Bottom data strip -->
+  <div class="h-strip">
+    <div class="h-strip-item">
+      <span class="h-strip-num">4.9</span>
+      <span class="h-strip-label">Google<br>Rating</span>
+    </div>
+    <div class="h-strip-item">
+      <span class="h-strip-num">963</span>
+      <span class="h-strip-label">Instagram<br>Posts</span>
+    </div>
+    <div class="h-strip-item">
+      <span class="h-strip-num">4+</span>
+      <span class="h-strip-label">Years<br>Serving</span>
+    </div>
+    <div class="h-strip-item">
+      <span class="h-strip-num">L&amp;G</span>
+      <span class="h-strip-label">Ladies<br>&amp; Gents</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span class="mq-item">Haircut <span class="mq-dot">·</span></span>
+    <span class="mq-item">Beard Trim <span class="mq-dot">·</span></span>
+    <span class="mq-item">Bridal Makeup <span class="mq-dot">·</span></span>
+    <span class="mq-item">Hair Colour <span class="mq-dot">·</span></span>
+    <span class="mq-item">Facial <span class="mq-dot">·</span></span>
+    <span class="mq-item">Styling <span class="mq-dot">·</span></span>
+    <span class="mq-item">Hair Extenso <span class="mq-dot">·</span></span>
+    <span class="mq-item">Threading <span class="mq-dot">·</span></span>
+    <span class="mq-item">Haircut <span class="mq-dot">·</span></span>
+    <span class="mq-item">Beard Trim <span class="mq-dot">·</span></span>
+    <span class="mq-item">Bridal Makeup <span class="mq-dot">·</span></span>
+    <span class="mq-item">Hair Colour <span class="mq-dot">·</span></span>
+    <span class="mq-item">Facial <span class="mq-dot">·</span></span>
+    <span class="mq-item">Styling <span class="mq-dot">·</span></span>
+    <span class="mq-item">Hair Extenso <span class="mq-dot">·</span></span>
+    <span class="mq-item">Threading <span class="mq-dot">·</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1060px;margin:0 auto">
+    <div class="sec-label rv">Services</div>
+    <h2 class="sec-title rv d1">For <em>Her</em> &amp; Him.</h2>
+    <div class="srv-split rv d2">
+      <div class="srv-col">
+        <div class="srv-col-title">Ladies <span>Section</span></div>
+        <ul class="srv-list">
+          <li class="srv-item"><span class="srv-name">Haircut &amp; Styling</span><span class="srv-price">From PKR 800</span></li>
+          <li class="srv-item"><span class="srv-name">Bridal Makeup</span><span class="srv-price">From PKR 8,000</span></li>
+          <li class="srv-item"><span class="srv-name">Party &amp; Event Makeup</span><span class="srv-price">From PKR 3,500</span></li>
+          <li class="srv-item"><span class="srv-name">Hair Colour &amp; Highlights</span><span class="srv-price">From PKR 2,000</span></li>
+          <li class="srv-item"><span class="srv-name">Hair Extenso</span><span class="srv-price">On Consultation</span></li>
+          <li class="srv-item"><span class="srv-name">Facial &amp; Cleanup</span><span class="srv-price">From PKR 1,500</span></li>
+          <li class="srv-item"><span class="srv-name">Threading &amp; Waxing</span><span class="srv-price">From PKR 150</span></li>
+          <li class="srv-item"><span class="srv-name">Blowdry &amp; Updo</span><span class="srv-price">From PKR 1,200</span></li>
+        </ul>
+      </div>
+      <div class="srv-col">
+        <div class="srv-col-title">Gents <span>Section</span></div>
+        <ul class="srv-list">
+          <li class="srv-item"><span class="srv-name">Haircut &amp; Styling</span><span class="srv-price">From PKR 400</span></li>
+          <li class="srv-item"><span class="srv-name">Beard Trim &amp; Shape</span><span class="srv-price">From PKR 250</span></li>
+          <li class="srv-item"><span class="srv-name">Haircut + Beard Combo</span><span class="srv-price">From PKR 600</span></li>
+          <li class="srv-item"><span class="srv-name">Head Massage</span><span class="srv-price">From PKR 300</span></li>
+          <li class="srv-item"><span class="srv-name">Facial &amp; Cleanup</span><span class="srv-price">From PKR 600</span></li>
+          <li class="srv-item"><span class="srv-name">Hair Colour &amp; Dye</span><span class="srv-price">From PKR 800</span></li>
+          <li class="srv-item"><span class="srv-name">Waxing &amp; Threading</span><span class="srv-price">From PKR 150</span></li>
+          <li class="srv-item"><span class="srv-name">Full Grooming Package</span><span class="srv-price">On Consultation</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="ab-left rv">
+    <div class="ab-big-num">NS</div>
+    <div style="width:40px;height:1px;background:rgba(255,255,255,.15);margin-top:16px"></div>
+    <div style="margin-top:28px;font-family:'Raleway',sans-serif;font-size:.52rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:16px">30/6 Commercial</div>
+    <div style="font-size:.87rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.85">Main Boulevard<br>Opposite La Mall<br>Lahore, Pakistan</div>
+    <div style="margin-top:24px;display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:.82rem;font-weight:300;color:rgba(255,255,255,.4)">Gents: <a href="tel:03126454449" style="color:var(--white);text-decoration:none">0312-6454449</a></div>
+      <div style="font-size:.82rem;font-weight:300;color:rgba(255,255,255,.4)">Ladies: <a href="tel:03296008300" style="color:var(--white);text-decoration:none">0329-6008300</a></div>
+    </div>
+  </div>
+  <div class="ab-right rv d2">
+    <p class="ab-quote">"Where style meets sparkle."</p>
+    <p class="ab-body">Neon Salon has built its reputation one precise cut at a time. Ladies and gents, every service is delivered with the kind of care that keeps clients returning for years — some for 3, others for 4. That consistency is everything.</p>
+    <div class="ab-tags">
+      <span class="ab-tag">Ladies</span>
+      <span class="ab-tag">Gents</span>
+      <span class="ab-tag">Bridal</span>
+      <span class="ab-tag">Hair</span>
+      <span class="ab-tag">Makeup</span>
+      <span class="ab-tag">Skin Care</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div style="max-width:1060px;margin:0 auto">
+    <div class="sec-label rv">The Team</div>
+    <h2 class="sec-title rv d1" style="margin-bottom:72px">The Faces<br><em>Behind the Cuts.</em></h2>
+    <div class="team-grid">
+      <div class="tc rv">
+        <div class="tc-init">S</div>
+        <div class="tc-name">Mr. Shoaib</div>
+        <div class="tc-role">Owner &amp; Master Stylist</div>
+        <p class="tc-text">Humble, skilled, and hands-on. Clients change barbers of 8 years for him — and never look back.</p>
+      </div>
+      <div class="tc rv d1">
+        <div class="tc-init">S</div>
+        <div class="tc-name">Miss Sana</div>
+        <div class="tc-role">Senior Stylist</div>
+        <p class="tc-text">Praised for precision and care — studies every face shape before picking up the scissors.</p>
+      </div>
+      <div class="tc rv d2">
+        <div class="tc-init">Z</div>
+        <div class="tc-name">Zaheer</div>
+        <div class="tc-role">Hair &amp; Beard Expert</div>
+        <p class="tc-text">"Next level" work on haircuts and beard trims. Known for a head massage that clients rave about.</p>
+      </div>
+      <div class="tc rv d3">
+        <div class="tc-init">U</div>
+        <div class="tc-name">Umair</div>
+        <div class="tc-role">Stylist</div>
+        <p class="tc-text">"Umair you're the main man" — a fan favourite whose skills consistently earn five stars.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div style="max-width:1060px;margin:0 auto">
+    <div class="sec-label rv">Google Reviews</div>
+    <h2 class="sec-title rv d1">Real Clients.<br><em>Real Words.</em></h2>
+    <div class="rev-carousel-wrap rv d2">
+      <div class="rev-track" id="revTrack">
+        <div class="rev-slide">
+          <div class="rc">
+            <span class="rc-q">"</span>
+            <span class="rc-stars">★★★★★</span>
+            <p class="rc-text">I changed my barber after 8 years and I swear it was totally worth it. Mr. Shoaib is such a nice humble guy who knows how to satisfy the customer.</p>
+            <div class="rc-name">Mahtab Rana</div>
+            <div class="rc-meta">1 month ago</div>
+          </div>
+          <div class="rc">
+            <span class="rc-q">"</span>
+            <span class="rc-stars">★★★★★</span>
+            <p class="rc-text">The cutting was top-notch, the staff was super polite, and the atmosphere was totally professional. Miss Sana and Shahzia are incredibly skilled.</p>
+            <div class="rc-name">Adeela Malik</div>
+            <div class="rc-meta">2 weeks ago</div>
+          </div>
+          <div class="rc">
+            <span class="rc-q">"</span>
+            <span class="rc-stars">★★★★★</span>
+            <p class="rc-text">I've been visiting Neon Salon for the past four years. The staff is always welcoming, the environment is clean, and service is consistently top-notch.</p>
+            <div class="rc-name">V12DESIGNZ</div>
+            <div class="rc-meta">4 months ago</div>
+          </div>
+        </div>
+        <div class="rev-slide">
+          <div class="rc">
+            <span class="rc-q">"</span>
+            <span class="rc-stars">★★★★★</span>
+            <p class="rc-text">Zaheer did an amazing job with my haircut and beard trim. The head massage was so relaxing. His professionalism made the experience next level. 💯</p>
+            <div class="rc-name">U S</div>
+            <div class="rc-meta">5 months ago</div>
+          </div>
+          <div class="rc">
+            <span class="rc-q">"</span>
+            <span class="rc-stars">★★★★★</span>
+            <p class="rc-text">We got our services and makeup done. They did an exceptional job. The staff was very cooperative and sweet — made sure we were satisfied with every look.</p>
+            <div class="rc-name">Ayesha Imran</div>
+            <div class="rc-meta">2 months ago</div>
+          </div>
+          <div class="rc">
+            <span class="rc-q">"</span>
+            <span class="rc-stars">★★★★★</span>
+            <p class="rc-text">I visited randomly but I'm so happy and satisfied with the amount of professionalism. Umair you're the main man — hats off to your skills! 😘</p>
+            <div class="rc-name">Anzil Nadeem</div>
+            <div class="rc-meta">2 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-dots">
+        <div class="rdot on" onclick="goRev(0)"></div>
+        <div class="rdot" onclick="goRev(1)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="bk-left rv">
+    <div class="sec-label" style="color:rgba(255,255,255,.3)">Book</div>
+    <h2 class="sec-title" style="margin-bottom:0;color:var(--white)">Reserve<br><em>Your Visit.</em></h2>
+    <div class="bk-form">
+      <div class="fr">
+        <div class="fg"><label>Name</label><input type="text" placeholder="Your full name" id="fn"></div>
+        <div class="fg"><label>Phone</label><input type="tel" placeholder="03XX XXXXXXX" id="fp"></div>
+      </div>
+      <div class="fg"><label>Section</label>
+        <select id="fsec" onchange="updateServices()">
+          <option value="" disabled selected>Ladies or Gents?</option>
+          <option value="ladies">Ladies</option>
+          <option value="gents">Gents</option>
+        </select>
+      </div>
+      <div class="fg"><label>Service</label>
+        <select id="fs">
+          <option value="" disabled selected>Select section first</option>
+        </select>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Date</label><input type="date" id="fd"></div>
+        <div class="fg"><label>Time</label>
+          <select id="ft">
+            <option value="" disabled selected>Select time</option>
+            <option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option>
+            <option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+            <option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option>
+            <option>7:00 PM</option><option>8:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label>Notes</label><textarea placeholder="Style reference, preferred stylist, special requests..." id="fnotes"></textarea></div>
+      <button class="btn-w" onclick="bookNow()" style="width:100%;padding:14px;margin-top:8px;font-size:.62rem;cursor:pointer">Send via WhatsApp →</button>
+    </div>
+  </div>
+  <div class="bk-right rv d2">
+    <div class="bk-info-block">
+      <div class="bk-info-label">Address</div>
+      <div class="bk-info-val">30/6 Commercial<br>Main Boulevard, Opposite La Mall<br>Lahore, Pakistan</div>
+    </div>
+    <div class="bk-info-block">
+      <div class="bk-info-label">Gents Contact</div>
+      <div class="bk-info-val"><a href="tel:03126454449">0312-6454449</a></div>
+    </div>
+    <div class="bk-info-block">
+      <div class="bk-info-label">Ladies Contact</div>
+      <div class="bk-info-val"><a href="tel:03296008300">0329-6008300</a></div>
+    </div>
+    <div class="bk-info-block">
+      <div class="bk-info-label">Instagram</div>
+      <div class="bk-info-val"><a href="https://instagram.com/neonsalon.pk" target="_blank">@neonsalon.pk</a></div>
+    </div>
+    <div class="bk-info-block">
+      <div class="bk-info-label">Hours</div>
+      <div class="bk-info-val">Mon – Sat  10:00 AM – 9:00 PM<br>Sunday  12:00 PM – 7:00 PM</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-top">
+    <div>
+      <div class="f-mono">
+        <span class="fN">N</span>
+        <span class="fSep"></span>
+        <span class="fS">S</span>
+      </div>
+      <div class="f-tagline">Neon Salon · Ladies &amp; Gents</div>
+      <p class="f-desc">Lahore's premier salon for ladies and gents. Precision, care, and consistency — visit after visit.</p>
+      <div class="f-social">
+        <a href="https://instagram.com/neonsalon.pk" target="_blank" class="fsi"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="https://wa.me/923296008300" target="_blank" class="fsi"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></a>
+        <a href="tel:03126454449" class="fsi"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12 19.79 19.79 0 01.02 3.18 2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.36-.36a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a>
+      </div>
+    </div>
+    <div class="fc"><h5>Services</h5><ul>
+      <li><a href="#services">Haircut & Styling</a></li>
+      <li><a href="#services">Bridal Makeup</a></li>
+      <li><a href="#services">Beard & Trim</a></li>
+      <li><a href="#services">Hair Colour</a></li>
+      <li><a href="#services">Facial</a></li>
+      <li><a href="#services">Hair Extenso</a></li>
+    </ul></div>
+    <div class="fc"><h5>Navigate</h5><ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#booking">Book Now</a></li>
+    </ul></div>
+  </div>
+  <div class="f-bottom">
+    <p>© 2025 Neon Salon. All rights reserved.</p>
+    <span>30/6 Commercial · Main Boulevard · Lahore</span>
+  </div>
+</footer>
+
+<div id="toast">Opening WhatsApp...</div>
+
+<script>
+// NAV
+const navEl=document.getElementById('nav');
+window.addEventListener('scroll',()=>navEl.classList.toggle('sc',scrollY>60),{passive:true});
+
+// CURSOR
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+(function tick(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(tick)})();
+document.querySelectorAll('a,button,.srv-item,.tc,.rc,.sc2').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{curR.style.width='50px';curR.style.height='50px';cur.style.width='4px';cur.style.height='4px'});
+  el.addEventListener('mouseleave',()=>{curR.style.width='32px';curR.style.height='32px';cur.style.width='8px';cur.style.height='8px'});
+});
+
+// LOADER
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('gone'),2000));
+
+// HAMBURGER
+const hbg=document.getElementById('hbg'),mob=document.getElementById('mob');
+hbg.addEventListener('click',()=>{hbg.classList.toggle('op');mob.classList.toggle('op')});
+function cm(){hbg.classList.remove('op');mob.classList.remove('op')}
+
+// REVEAL
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vs');ro.unobserve(e.target)}})},{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+// REVIEWS CAROUSEL
+let rCur=0;
+const rTrack=document.getElementById('revTrack'),rdots=document.querySelectorAll('.rdot');
+function goRev(n){rCur=n;rTrack.style.transform=`translateX(-${n*100}%)`;rdots.forEach((d,i)=>d.classList.toggle('on',i===n))}
+setInterval(()=>goRev((rCur+1)%2),6500);
+
+// DYNAMIC SERVICES
+const ladiesServices=['Haircut & Styling','Bridal Makeup','Party & Event Makeup','Hair Colour & Highlights','Hair Extenso','Facial & Cleanup','Threading & Waxing','Blowdry & Updo'];
+const gentsServices=['Haircut & Styling','Beard Trim & Shape','Haircut + Beard Combo','Head Massage','Facial & Cleanup','Hair Colour & Dye','Waxing & Threading','Full Grooming Package'];
+function updateServices(){
+  const sec=document.getElementById('fsec').value;
+  const sel=document.getElementById('fs');
+  const list=sec==='ladies'?ladiesServices:gentsServices;
+  sel.innerHTML='<option value="" disabled selected>Select a service</option>'+list.map(s=>`<option>${s}</option>`).join('');
+}
+
+// BOOK
+function bookNow(){
+  const n=document.getElementById('fn').value.trim();
+  const p=document.getElementById('fp').value.trim();
+  const sec=document.getElementById('fsec').value;
+  const s=document.getElementById('fs').value;
+  if(!n||!p||!s){alert('Please fill in your name, phone, section, and service.');return}
+  const d=document.getElementById('fd').value;
+  const nt=document.getElementById('fnotes').value.trim();
+  const phone=sec==='ladies'?'923296008300':'923126454449';
+  const msg=encodeURIComponent(`*Appointment Request — Neon Salon*\n\nName: ${n}\nPhone: ${p}\nSection: ${sec==='ladies'?'Ladies':'Gents'}\nService: ${s}\nDate: ${d||'Flexible'}\nNotes: ${nt||'None'}\n\n_Via neonsalon.pk_`);
+  window.open(`https://wa.me/${phone}?text=${msg}`,'_blank');
+  const toast=document.getElementById('toast');
+  toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),3500);
+}
+</script>
+</body>
+</html>
